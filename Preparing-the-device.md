@@ -38,3 +38,33 @@ As a result you should have the whole HDD set for root, swap and other stuff, an
     manual_add_modules dm_cache dm_cache_mq
 
 "Finally, run "update-initramfs -u" to update your initramfs image for the current kernel (or add "-k all" to update for all kernels). "
+
+
+
+
+    #!/bin/sh
+    
+    PREREQ="lvm2"
+    
+    prereqs()
+    {
+        echo "$PREREQ"
+    }
+    
+    case $1 in
+    prereqs)
+        prereqs
+        exit 0
+    ;;
+    esac
+    
+    if [ ! -x /usr/sbin/cache_check ]; then
+        exit 0
+    fi
+    
+    . /usr/share/initramfs-tools/hook-functions
+    
+    copy_exec /usr/sbin/cache_check
+    
+    manual_add_modules dm_cache dm_cache_mq
+
