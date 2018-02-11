@@ -12,6 +12,9 @@ As a result you should have the whole HDD set for root, swap and other stuff, an
 1. Install the "thin-provisioning-tools" package (which contains the "check_cache" binary). Then, copy the following simple script into "/etc/initramfs-tools/hooks":
 
 
+
+
+
     #!/bin/sh
     
     PREREQ="lvm2"
@@ -37,6 +40,10 @@ As a result you should have the whole HDD set for root, swap and other stuff, an
     copy_exec /usr/sbin/cache_check
     
     manual_add_modules dm_cache dm_cache_mq
+
+
+
+
 
 
 "Finally, run "update-initramfs -u" to update your initramfs image for the current kernel (or add "-k all" to update for all kernels). "
