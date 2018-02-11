@@ -39,4 +39,17 @@ Install the "thin-provisioning-tools" package (which contains the "check_cache" 
     
     manual_add_modules dm_cache dm_cache_mq
 
-"Finally, run "update-initramfs -u" to update your initramfs image for the current kernel (or add "-k all" to update for all kernels). "
+Finally, run "update-initramfs -u" to update your initramfs image for the current kernel (or add "-k all" to update for all kernels).
+### Setup partitions <http://znoxx.me/2017/01/04/lvm-cache-na-ssd/>
+1. "vgextend vg0 /dev/sdb1 - extend main volume group (replace vg0 with your volume group name, if not sure, list all groups with vgs command)
+1. lvcreate -L 32M -n cachemeta vg0 /dev/sdb1 - create cache meta partition 1000 times less than SSD size (replace /dev/sdb1 to your ssd device path)
+1. lvcreate -l 100%FREE -n cache vg0 /dev/sdb1 - create cache partition
+1. lvreduce -l -20M vg0/cache - leave some space for technical purposes
+1. lvconvert --type cache-pool --poolmetadata vg0/cachemeta vg0/cache - link metadata with cache
+1. lvconvert --type cache --cachepool vg0/cache vg0/root - enabling cache for root partition
+### Now, reboot
+### Check that SSD cache works <https://h1d3.org/posts/lvm-cache.html>
+Use the following command:
+   dmsetup -v status vg0/root
+Or use the following script: https://github.com/MageSlayer/lvmcache-stats/blob/master/lvmcache-stats
+
