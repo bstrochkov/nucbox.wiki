@@ -3,6 +3,8 @@
 Assuming you have 2 disks configuration: small SSD and large HDD.  
 On storage markup step, choose Guided partitioning, and let it use LVM.  
 As a result you should have the whole HDD set for root, swap and other stuff, and SDD remained untouched.  
+### Selecting additional components
+Don't forget to select ssh server on the corresponding page
 
 ## Setup SSD cache
 ### Enable dm_cache <https://bugs.launchpad.net/ubuntu/+source/lvm2/+bug/1423796>
