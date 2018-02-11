@@ -15,3 +15,6 @@ in /etc/ssh/sshd_config and you saved the file, you have to restart your ssh ser
 or:  
 
     sudo restart ssh  
+
+### Install git
+    apt install git
