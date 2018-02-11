@@ -50,6 +50,8 @@ Finally, run "update-initramfs -u" to update your initramfs image for the curren
 ### Now, reboot
 ### Check that SSD cache works <https://h1d3.org/posts/lvm-cache.html>
 Use the following command:
-   dmsetup -v status vg0/root
-Or use the following script: https://github.com/MageSlayer/lvmcache-stats/blob/master/lvmcache-stats
+
+    dmsetup -v status vg0/root
+
+Or use the following script, which produce better output formation: <https://github.com/MageSlayer/lvmcache-stats/blob/master/lvmcache-stats>
 
