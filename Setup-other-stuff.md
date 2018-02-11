@@ -18,3 +18,6 @@ or:
 
 ### Install git
     apt install git
+### Clone nucbox git project
+    cd /opt
+    git clone https://github.com/bstrochkov/nucbox.git
