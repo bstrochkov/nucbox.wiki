@@ -5,7 +5,7 @@ On storage markup step, choose Guided partitioning, and let it use LVM.
 As a result you should have the whole HDD set for root, swap and other stuff, and SDD remained untouched.  
 ## Setup SSD cache
 1. Enabling dm_cache
-1.1. "sudo echo "dm_cache" >> /etc/initramfs-tools/modules
-1.2. sudo echo "dm_cache_mq" >> /etc/initramfs-tools/modules
-1.3. sudo echo "dm_persistent_data" >> /etc/initramfs-tools/modules
-1.4. sudo echo "dm_bufio" >> /etc/initramfs-tools/modules"
+1. "sudo echo "dm_cache" >> /etc/initramfs-tools/modules
+1. sudo echo "dm_cache_mq" >> /etc/initramfs-tools/modules
+1. sudo echo "dm_persistent_data" >> /etc/initramfs-tools/modules
+1. sudo echo "dm_bufio" >> /etc/initramfs-tools/modules"
