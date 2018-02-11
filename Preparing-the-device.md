@@ -10,6 +10,7 @@ As a result you should have the whole HDD set for root, swap and other stuff, an
     1. sudo echo "dm_persistent_data" >> /etc/initramfs-tools/modules
     1. sudo echo "dm_bufio" >> /etc/initramfs-tools/modules"
 1. Install the "thin-provisioning-tools" package (which contains the "check_cache" binary). Then, copy the following simple script into "/etc/initramfs-tools/hooks":
+
     #!/bin/sh
 
     PREREQ="lvm2"
