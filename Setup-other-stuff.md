@@ -16,6 +16,11 @@ or:
 
     sudo restart ssh  
 
+### Add user to sudoers
+    
+    su root
+    adduser <username> sudo
+
 ### Install git
     apt install git
 ### Clone nucbox git project
